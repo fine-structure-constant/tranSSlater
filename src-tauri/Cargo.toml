@@ -1,6 +1,6 @@
 [package]
 name = "transslater"
-version = "0.1.0"
+version = "0.6.0"
 description = "tranSSlater — 桌面翻译器"
 authors = ["renschekhe"]
 edition = "2024"
@@ -31,6 +31,12 @@ reqwest = { version = "0.12", features = ["json", "socks"] }
 url = "2"
 tokio = { version = "1", features = ["time"] }
 thiserror = "2"
+
+# 有道翻译：动态密钥签名 + AES-128-CBC 解密
+md-5 = "0.10"
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+base64 = "0.22"
 
 # 驱动抽象
 async-trait = "0.1"

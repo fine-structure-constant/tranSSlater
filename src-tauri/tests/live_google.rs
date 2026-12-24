@@ -247,7 +247,7 @@ async fn live_youdao_routed_bilingual() {
     }
 }
 
-// ── 有道翻译（aidemo）───────────────────────────────────────
+// ── 有道翻译（webtranslate）─────────────────────────────────
 
 #[tokio::test]
 #[ignore = "需要联网"]
@@ -261,7 +261,7 @@ async fn live_youdao_trans_word_and_sentence() {
     dump(&word);
     assert_eq!(word.engine, "youdaoTrans");
     assert!(!word.translation.is_empty());
-    assert_eq!(word.source_lang, "en", "应从 l 字段解析出源语言");
+    assert_eq!(word.source_lang, "en", "应从 type 字段解析出源语言");
     assert!(word.is_word, "单个词应标记为单词，否则不会自动朗读");
 
     let sent = driver
